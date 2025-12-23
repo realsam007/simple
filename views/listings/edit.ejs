@@ -1,0 +1,74 @@
+<% layout('/layouts/boilerplate') %>
+
+    <div class="row mt-3">
+        <div class="col-8 offset-2">
+
+            <br><br>
+            <form method="post" action="/listings/<%= currListing._id %>?_method=PUT" class="needs-validation"
+                novalidate>
+                <h3>Edit Listing</h3>
+                <!-- Title -->
+                <div class="mb-3">
+                    <label for="title" class="form-label">Enter Title</label>
+                    <input type="text" class="form-control" name="listing[title]" id="title" required
+                        value="<%= currListing.title %>">
+                    <div class="invalid-feedback">Please Enter Valid Title</div>
+                    <div class="valid-feedback">Title looks good !</div>
+                    <br>
+                </div>
+                <!-- Description -->
+                <div class="mb-3">
+                    <label for="description" class="form-label">Enter Description</label>
+                    <input type="text" class="form-control" name="listing[description]" id="description" required
+                        value="<%=currListing.description%>">
+                                            <div class="invalid-feedback">Please Enter a Valid Description</div>
+                    <div class="valid-feedback">Good to Go !</div>
+                    <br>
+                </div>
+                <div class="row">
+                    <!-- Price -->
+                    <div class="mb-3 col-md-4">
+                        <label for="price" class="form-label">Enter Price</label>
+                        <input type="number" class="form-control" name="listing[price]" id="price" required
+                            value="<%=currListing.price%>">
+                               <div class="invalid-feedback">Please Enter a Valid Price</div>
+                        <div class="valid-feedback">Looks Good!</div>
+                        <br>
+                    </div>
+
+                    <!-- Country -->
+                    <div class="mb-3 col-md-8">
+                        <label for="country" class="form-label">Enter Country</label>
+                        <input type="text" class="form-control" name="listing[country]" id="country" required
+                            value="<%=currListing.country%>">
+                              <div class="invalid-feedback">Please Enter Valid Country</div>
+                        <div class="valid-feedback">Good to Go !</div>
+                        <br>
+                    </div>
+                </div>
+
+                <!-- Location -->
+                <div class="mb-3">
+                    <label for="location" class="form-label">Enter Location</label>
+                    <input type="text" class="form-control" name="listing[location]" id="location" required
+                        value="<%=currListing.location%>">
+                                 <div class="invalid-feedback">Please Enter Location</div>
+                    <div class="valid-feedback">Good to Go !</div>
+                    <br>
+
+                </div>
+                <!-- Image -->
+                <div class="mb-3">
+                    <label for="image" class="form-label">Image url</label>
+                    <input type="text" class="form-control" name="listing[image]" id="location" required
+                        value="<%=currListing.image%>">
+                             <div class="invalid-feedback">Please Enter Image URL</div>
+                    <div class="valid-feedback">Good to Go !</div>
+                    <br>
+
+                </div>
+                <button class="btn btn-dark edit-btn mb-3">Edit</button>
+
+            </form>
+        </div>
+    </div>

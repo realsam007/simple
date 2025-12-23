@@ -1,0 +1,110 @@
+<% layout('/layouts/boilerplate') %>
+
+    <div class="row mt-3" id="main-container">
+        <div class="col-8 offset-2">
+            <h3>
+                <%= listing.title %>
+            </h3>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-6 offset-2 listing-card">
+            <div class="card">
+                <img src="<%= listing.image %>" class="card-img-top show-img" alt="listing image">
+                <div class="card-body">
+    
+                    <p class="card-text">
+                        <%= listing.description %>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-8 offset-2">
+            <ul>
+                <li>&#8377;<%= listing.price.toLocaleString("en-IN") %>
+                </li>
+                <li>
+                    <%= listing.country %>
+                </li>
+                <li>
+                    <%= listing.location %>
+                </li>
+            </ul>
+
+            <form action="/listings/edit/<%= listing._id %>" method="get" class="d-inline">
+                <button class="btn btn-dark">Edit</button>
+            </form>
+
+            <form method="post" action="/listings/<%= listing._id %>?_method=DELETE" class="d-inline">
+                <button class="btn edit-btn">Delete</button>
+            </form>
+        </div>
+        <div class="col-8 offset-2 mb-3">
+            <br>
+            <h4>Leave a Review</h4>
+            <form action="/listings/<%=listing.id%>/reviews" method="post" novalidate class="needs-validation">
+                <div class="mb-3 mt-3">
+                    <label for="rating" class="form-label">Rating</label>
+                    <input type="range" min="1" max="5" id="rating" name="review[rating]" class="form-range">
+                </div>
+                <div class="mb-3 mt-3">
+                    <label for="comment"> </label>
+                    <textarea  name="review[comment]" class="form-control" id="comment" cols="30" rows="5" required></textarea>
+                    <div class="invalid-feedback">Please add some comments for review</div>
+                </div>
+                <button class="btn btn-outline-dark">Submit</button>
+            </form>
+            <hr>
+            <h4>All Reviews</h4>
+                <div class="row">
+                <% for(review of listing.reviews){%>
+                 <div class="card col-5 ms-3 mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Jane Doe</h5>
+                        <p class="card-text"><%=review.comment  %></p>
+                        <p class="card-text"><%=review.rating  %> Stars </p>
+                        <form class="mb-3" method="post" action="/listings/<%=listing._id%>/reviews/<%=review._id%>?_method=DELETE">
+                            <button class="btn btn-dark btn-sm">Delete</button>
+                        </form>
+                    </div>
+                 </div>
+
+                <%} %>
+                </div>
+            
+                
+        </div>
+    </div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+    const socket = io();
+    const currentListingId = "<%= listing._id %>";
+
+    // Listen for 'new_review' event from server
+    socket.on('new_review', (data) => {
+        // Check if the review belongs to the current page
+        if (data.listingId === currentListingId) {
+            console.log("New review received!", data.review);
+            
+            // Create the alert box
+            const alertBox = document.createElement('div');
+            alertBox.className = "alert alert-info alert-dismissible fade show";
+            alertBox.role = "alert";
+            alertBox.innerHTML = `
+                <strong>New Review!</strong> Someone just reviewed this place. 
+                Rating: ${data.review.rating} stars. 
+                <a href="javascript:location.reload()">Click to refresh</a>.
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            `;
+            
+            // Append to the top container we added ID to
+            const container = document.getElementById('main-container'); 
+            if(container) container.prepend(alertBox);
+        }
+    });
+</script>
